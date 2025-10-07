@@ -1,0 +1,39 @@
+﻿@model IEnumerable<LTWeb04_Bai2.Models.Employee>
+@{
+    ViewBag.Title = "HienThiNhanvien";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>HienThiNhanvien</h2>
+<p> @Html.ActionLink("Them nhan vien moi","Create")</p>
+
+<table class="table table_striped boder">
+    <thead class="thead-dark">
+        <tr>
+            <th> Ma nhan vien</th>
+
+            <th> Ten nhan vien</th>
+            <th> Gioi tinh</th>
+            <th> Tinh/Thanh Pho</th>
+        </tr>
+    </thead>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td> @Html.DisplayFor(modelItem => item.MaNV)</td>
+            <td> @Html.DisplayFor(modelItem => item.TenNV)</td>
+            <td> @Html.DisplayFor(modelItem => item.GioiTinh)</td>
+            <td> @Html.DisplayFor(modelItem => item.Tinh)</td>
+            <td> @Html.DisplayFor(modelItem => item.Mapg)</td>
+            <td>
+                @Html.ActionLink("Edit", "Edit")|
+                @Html.ActionLink("Detail", "Detail")|
+                @Html.ActionLink("Delete", "Delete")|
+
+            </td>
+        </tr>
+    }
+
+</table>
+

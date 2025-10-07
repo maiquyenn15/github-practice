@@ -1,0 +1,39 @@
+﻿@model LTWeb04_Bai2.ViewModels.DepartmentViewModel
+@{
+    ViewBag.Title = "Detail_PhongBan";
+}
+
+<h2>Detail_PhongBan</h2>
+<p><b>Ma PB: </b>@Model.Department.MaPG</p>
+<p><b>Ten PB: </b>@Model.Department.TenPG</p>
+
+<table class="table table_striped boder">
+<thead class="thead-dark">
+    <tr>
+        <th> Ma nhan vien</th>
+
+        <th> Ten nhan vien</th>
+        <th> Gioi tinh</th>
+        <th> Tinh/Thanh Pho</th>
+    </tr>
+</thead>
+
+@foreach (var item in Model.Employees)
+{
+    <tr>
+        <td> @Html.DisplayFor(modelItem => item.MaNV )</td>
+        <td> @Html.DisplayFor(modelItem => item.TenNV)</td>
+        <td> @Html.DisplayFor(modelItem => item.GioiTinh)</td>
+        <td> @Html.DisplayFor(modelItem => item.Tinh)</td>
+        <td> @Html.DisplayFor(modelItem => item.Mapg)</td>
+        <td>
+            @Html.ActionLink("Edit", "Edit")|
+            @Html.ActionLink("Detail", "Detail")|
+            @Html.ActionLink("Delete", "Delete")|
+
+        </td>
+    </tr>
+}
+
+</table>
+

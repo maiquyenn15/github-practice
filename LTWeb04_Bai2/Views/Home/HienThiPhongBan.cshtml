@@ -1,0 +1,33 @@
+﻿@model IEnumerable<LTWeb04_Bai2.Models.Department>
+@{
+    ViewBag.Title = "HienThiPhongBan";
+}
+
+<h2>HienThiPhongBan</h2>
+<table class="table table_striped boder">
+    <thead class="thead-dark">
+        <tr>
+            <th> Ma phong</th>
+
+            <th> Ten phong</th>
+            
+        </tr>
+    </thead>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td> @Html.DisplayFor(modelItem => item.MaPG, new { id = item.MaPG })</td>
+            <td> @Html.DisplayFor(modelItem => item.TenPG, new { id = item.MaPG })</td>
+            
+            <td>
+                @Html.ActionLink("Edit", "Edit")|
+                @Html.ActionLink("Detail", "Detail")|
+                @Html.ActionLink("Delete", "Delete")|
+
+            </td>
+        </tr>
+    }
+
+</table>
+
